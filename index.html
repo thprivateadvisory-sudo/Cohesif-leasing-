@@ -1494,6 +1494,7 @@ footer {
   .modal-box { max-height: 90vh; }
 }
 </style>
+  <script src="/cohesif-lien.js" defer></script>
 </head>
 <body>
 
@@ -2151,7 +2152,7 @@ async function submitForm() {
   fd.append('Source',           'Formulaire site web | Cohesif Leasing');
 
   try {
-    var res = await fetch('https://formspree.io/f/mzdnndna', {
+    var res = await fetch('https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/lead', {
       method: 'POST',
       body: fd,
       headers: { 'Accept': 'application/json' }
@@ -2884,7 +2885,7 @@ document.addEventListener('keydown', function(e) {
       'Conseiller disponible : ' + (isAgentAvailable() ? 'OUI (heures ouvrables)' : 'NON, hors horaires') + '\n\n' +
       'Historique conversation :\n' + (chatLog.length ? chatLog.join('\n') : '(pas de messages précédents)')
     );
-    fetch('https://formspree.io/f/mzdnndna', {
+    fetch('https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/lead', {
       method: 'POST',
       body: fd,
       headers: { 'Accept': 'application/json' }
